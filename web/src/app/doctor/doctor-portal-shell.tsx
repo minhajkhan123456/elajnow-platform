@@ -8,7 +8,6 @@ import {
   Inbox,
   LayoutDashboard,
   Settings,
-  Stethoscope,
   UserRound,
   Wallet,
 } from "lucide-react";
@@ -27,7 +26,7 @@ const navItems = [
 
 export function DoctorPortalShell({ children }: { children: ReactNode }) {
   return (
-    <DashboardShell role="DOCTOR" navItems={navItems.map((item) => ({ ...item, icon: item.icon ?? <Stethoscope className="h-4 w-4" /> }))}>
+    <DashboardShell role="DOCTOR" navItems={navItems}>
       {children}
     </DashboardShell>
   );

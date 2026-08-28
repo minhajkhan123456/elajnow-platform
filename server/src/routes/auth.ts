@@ -53,6 +53,9 @@ router.post("/patient/google", async (req, res) => {
       },
       include: { patientProfile: true },
     });
+  } else if (user.role !== "PATIENT" || !user.googleId || user.googleId !== googleId) {
+    // Prevent Google sign-in from taking over an existing password-based (or mismatched) account.
+    return res.status(409).json({ error: "An account with this email already exists. Please sign in with your password instead." });
   }
   const token = signToken({ sub: user.id, role: "PATIENT", email: user.email });
   return res.json({ token, user: { id: user.id, email: user.email, role: user.role, profile: user.patientProfile } });

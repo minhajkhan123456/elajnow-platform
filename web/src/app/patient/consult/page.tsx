@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/toast";
 import { apiFetch, ApiError } from "@/lib/api";
+import { sanitizeFileName } from "@/lib/utils";
 import { formatCents } from "@/lib/utils";
 import { AlertTriangle } from "lucide-react";
 
@@ -122,7 +123,7 @@ export default function ConsultWizardPage() {
       try {
         await apiFetch(`/api/consultations/${draft.id}/files`, {
           method: "POST",
-          body: { fileName: file.name, fileUrl: `pending-upload://${file.name}` },
+          body: { fileName: file.name, fileUrl: `pending-upload://${sanitizeFileName(file.name)}` },
         });
         setFileNames((prev) => [...prev, file.name]);
       } catch (err) {

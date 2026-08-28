@@ -9,7 +9,7 @@ import { Input, Label } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/toast";
 import { apiFetch, ApiError } from "@/lib/api";
-import { formatDate } from "@/lib/utils";
+import { formatDate, sanitizeFileName } from "@/lib/utils";
 
 interface MedicalFile {
   id: string;
@@ -49,7 +49,7 @@ export default function MedicalRecordsPage() {
         body: {
           title,
           category,
-          files: file ? [{ fileName: file.name, fileUrl: `pending-upload://${file.name}` }] : [],
+          files: file ? [{ fileName: file.name, fileUrl: `pending-upload://${sanitizeFileName(file.name)}` }] : [],
         },
       });
       setTitle("");
