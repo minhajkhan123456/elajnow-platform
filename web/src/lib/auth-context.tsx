@@ -90,6 +90,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({ user, token, loading, login, loginWithGoogle, signupPatient, logout }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [user, token, loading]
   );
 
